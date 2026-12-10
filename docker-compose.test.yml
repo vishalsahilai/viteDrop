@@ -1,0 +1,32 @@
+name: lifelink-tests
+services:
+  test-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lifelink_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test-only-isolated
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U test -d lifelink_test]
+      interval: 2s
+      retries: 30
+    networks: [test]
+  tests:
+    build: ./backend
+    environment:
+      APP_ENV: test
+      POSTGRES_HOST: test-db
+      POSTGRES_DB: lifelink_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test-only-isolated
+      SECRET_KEY: isolated-test-secret-at-least-32-characters
+      RUN_MIGRATIONS: 'true'
+    volumes: ['./backend:/app']
+    command: [pytest, -q]
+    depends_on:
+      test-db: {condition: service_healthy}
+    networks: [test]
+networks:
+  test:
+    internal: true
