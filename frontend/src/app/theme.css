@@ -1,0 +1,264 @@
+:root {
+  --theme-bg: #101014;
+  --theme-sidebar: #15151a;
+  --theme-surface: #1c1c22;
+  --theme-input: #15151b;
+  --theme-raised: #292930;
+  --theme-avatar: #32323b;
+  --theme-strong: #f4f4f5;
+  --theme-text: #d4d4d8;
+  --theme-muted: #a1a1aa;
+  --theme-label: #b4b4be;
+  --theme-soft: #858590;
+  --theme-border: #ffffff12;
+  --theme-hover: #ffffff05;
+  --theme-green: #34d399;
+  --theme-amber: #fbbf24;
+  --theme-accent: #fb7185;
+  --ink: var(--theme-strong);
+  --muted: var(--theme-muted);
+  --paper: var(--theme-surface);
+  --border: var(--theme-border);
+  --primary: #fb7185;
+  --primary-strong: #e11d48;
+  --pink: #ef444410;
+  --blush: #ef444418;
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --theme-bg: #f7f8fb;
+  --theme-sidebar: #ffffff;
+  --theme-surface: #ffffff;
+  --theme-input: #f9fafb;
+  --theme-raised: #f0f1f5;
+  --theme-avatar: #e8e9f0;
+  --theme-strong: #18181b;
+  --theme-text: #30303b;
+  --theme-muted: #626273;
+  --theme-label: #525260;
+  --theme-soft: #717180;
+  --theme-border: #e4e5ec;
+  --theme-hover: #18181b04;
+  --theme-green: #15803d;
+  --theme-amber: #92400e;
+  --theme-accent: #be123c;
+  --primary: #be123c;
+  --primary-strong: #9f1239;
+  --pink: #fff1f2;
+  --blush: #ffe4e9;
+  color-scheme: light;
+}
+body,
+body:has(.portal-dark),
+body:has(.portal-loading) {
+  background: var(--theme-bg);
+  color: var(--theme-strong);
+}
+.workspace.portal-dark {
+  --ink: var(--theme-strong);
+  --muted: var(--theme-muted);
+  --paper: var(--theme-surface);
+  --border: var(--theme-border);
+  color-scheme: inherit;
+}
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--theme-border);
+  border-radius: 50%;
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.theme-toggle:hover {
+  background: var(--theme-raised);
+  color: var(--theme-accent);
+  transform: rotate(12deg);
+}
+.public-header,
+.public-navigation {
+  background: var(--theme-sidebar);
+}
+.button--secondary {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+.hero-section,
+.hero {
+  background: radial-gradient(ellipse at right, var(--blush), transparent 70%);
+}
+.eyebrow {
+  background: var(--pink);
+  color: var(--theme-accent);
+}
+.information-card,
+.step-card,
+.panel {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+.how-section,
+.cta-section,
+.service-bar,
+.auth-main {
+  background: var(--theme-bg);
+}
+.auth-art {
+  background: radial-gradient(
+    ellipse at center,
+    var(--blush),
+    var(--theme-bg) 75%
+  );
+}
+.auth-form input,
+.auth-form select,
+.field input,
+.field select,
+.field textarea {
+  background: var(--theme-input);
+  color: var(--theme-strong);
+  border-color: var(--theme-border);
+}
+.role-selector a,
+.tabs a[aria-current] {
+  background: var(--theme-surface);
+}
+.notice {
+  background: var(--pink);
+  color: var(--theme-text);
+}
+.vitadrop-brand-copy strong {
+  color: var(--theme-strong);
+}
+html[data-theme="light"] .portal-dark .workspace-nav nav a:hover {
+  color: var(--theme-strong);
+}
+html[data-theme="light"] .portal-dark .units-needed b {
+  color: var(--theme-strong);
+}
+html[data-theme="light"] .portal-dark .button--primary {
+  color: #fff;
+}
+html[data-theme="light"] .portal-loading > strong {
+  color: var(--theme-strong);
+}
+html[data-theme="light"] .portal-dark .live-chat-panel {
+  box-shadow: 0 20px 80px #18181b22;
+}
+html[data-theme="light"] .portal-dark .compatibility-tile.compatible {
+  background: #16a34a06;
+  border-color: #16a34a65;
+}
+html[data-theme="light"] .portal-dark .progress-head > b {
+  color: var(--theme-text);
+}
+html[data-theme="light"] .portal-dark .progress-track {
+  background: #e8e9ee;
+}
+html[data-theme="light"] .portal-dark .request-preview {
+  background: #fff5f6;
+}
+html[data-theme="light"] .portal-dark .request-preview strong {
+  color: var(--theme-strong);
+}
+@media (min-width: 901px) {
+  .public-header .nav-row > .theme-toggle {
+    order: 3;
+  }
+  .public-header .nav-row {
+    gap: 25px;
+  }
+}
+@media (max-width: 900px) {
+  .public-header .nav-row > .theme-toggle {
+    margin-left: auto;
+  }
+  .public-header .menu-button {
+    margin-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .portal-breadcrumb {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .account-chip {
+    margin-left: auto;
+  }
+  .portal-topbar .theme-toggle {
+    width: 33px;
+    height: 33px;
+  }
+  .auth-top {
+    gap: 10px;
+  }
+  .auth-top .theme-toggle {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    transition: none;
+  }
+}
+html[data-theme="light"] .portal-dark .portal-tabs .button--primary {color:var(--theme-accent)}
+
+/* Selected dark-theme navigation and auth tabs share the readable rose accent. */
+html[data-theme="dark"] .workspace.portal-dark { --primary: var(--theme-accent); }
+html[data-theme="dark"] .portal-dark .workspace-nav nav .nav-active,
+html[data-theme="dark"] .portal-dark .portal-tabs .button--primary,
+html[data-theme="dark"] .tabs a[aria-current],
+html[data-theme="dark"] .role-selector a[aria-current] { color: var(--theme-accent); }
+
+/* Chat text follows the active surface instead of a fixed pale text color. */
+.portal-dark .live-chat-panel input,
+.portal-dark .live-chat-panel select,
+.portal-dark .live-chat-panel option,
+.portal-dark .live-chat-messages article,
+.portal-dark .live-chat-messages article p,
+.portal-dark .live-chat-messages article li,
+.portal-dark .live-chat-messages article strong { color: var(--theme-strong); }
+.portal-dark .live-chat-panel input { caret-color: var(--theme-strong); }
+html[data-theme="light"] .portal-dark .live-chat-panel input,
+html[data-theme="light"] .portal-dark .live-chat-panel select,
+html[data-theme="light"] .portal-dark .live-chat-panel option,
+html[data-theme="light"] .portal-dark .live-chat-messages article,
+html[data-theme="light"] .portal-dark .live-chat-messages article p,
+html[data-theme="light"] .portal-dark .live-chat-messages article li,
+html[data-theme="light"] .portal-dark .live-chat-messages article strong { color: #18181b; }
+html[data-theme="light"] .portal-dark .live-chat-panel input::placeholder { color: #626273; opacity: 1; }
+
+/* Both authentication selectors use the active theme, including selected roles. */
+.auth-content .tabs,
+.auth-content .role-selector {
+  background: var(--theme-input);
+  border-color: var(--theme-border);
+}
+.auth-content .tabs a,
+.auth-content .role-selector a {
+  background: transparent;
+  color: var(--theme-muted);
+  border: 1px solid transparent;
+  transition: background-color .18s, color .18s, border-color .18s;
+}
+.auth-content .tabs a:hover,
+.auth-content .role-selector a:hover {
+  background: var(--theme-hover);
+  color: var(--theme-strong);
+}
+.auth-content .tabs a[aria-current],
+.auth-content .role-selector a[aria-current] {
+  background: var(--theme-surface);
+  color: var(--theme-accent);
+  border-color: var(--theme-border);
+  box-shadow: 0 1px 4px #00000012;
+}
